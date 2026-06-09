@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang='id'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <title>Happy Birthday Shabrina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1b1026, #ff5c8a);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.4);
+        }
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffd6e3;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 16px 34px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            background: #fff;
+            color: #ff5c8a;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ffd6e3;
+        }
+        .envelope {
+            width: 220px;
+            height: 140px;
+            position: relative;
+            margin: 25px auto;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+        .env-body {
+            background: #fff;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .flap {
+            position: absolute;
+            top: 0;
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 80px solid #ffd6e3;
+            width: 0;
+            height: 0;
+            transform-origin: top;
+            transition: 1s;
+            z-index: 2;
+        }
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+        .section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+        #letter {
+            display: none;
+            line-height: 2;
+            font-size: 1.15rem;
+            white-space: pre-line;
+            text-align: justify;
+        }
+        .heart, .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+        <source src="videoplayback.weba" type="audio/webm">
+    </audio>
+
+    <div class="hero">
+        <h1>🎂 Happy Birthday</h1>
+        <h2>Shabrina Putri Azzahro Firdaus ❤️</h2>
+        <p>Hadiah digital spesial untukmu</p>
+        <div id="env" class="envelope" onclick="openLetter()">
+            <div class="flap"></div>
+            <div class="env-body"></div>
+        </div>
+        <button class="btn" onclick="openLetter()">💌 Buka Surat</button>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <h2>📸 Galeri Kenangan</h2>
+            <div class="gallery">
+                <img src="WhatsApp Image 2026-06-10 at 00.36.33.jpeg" alt="Shabrina 1">
+                <img src="WhatsApp Image 2026-06-10 at 00.38.15.jpeg" alt="Shabrina 2">
+                <img src="WhatsApp Image 2026-06-10 at 00.58.52.jpeg" alt="Shabrina 3">
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="card">
+            <h2>💖 Surat Ulang Tahun</h2><br>
+            <div id="letter"></div>
+        </div>
+    </div>
+
+    <script>
+        const text = `Selamat ulang tahun, Shabrina Putri Azzahro Firdaus. 
+
+Semoga Allah SWT senantiasa memberikan kesehatan, kebahagiaan, umur yang berkah, dan kemudahan dalam setiap langkahmu. Semoga semua impian yang sedang kamu perjuangkan perlahan menjadi kenyataan, dan setiap doa yang kamu panjatkan dijawab dengan cara terbaik. 
+
+Terima kasih untuk semua senyum, cerita, dan kenangan indah yang pernah hadir. Hari ini adalah pengingat bahwa dunia menjadi lebih berwarna karena kehadiranmu. 
+
+Selamat ulang tahun. Semoga tahun ini menjadi tahun terbaikmu. ❤️`;
+
+        // Menggunakan flag/penanda agar musik tidak ter-restart terus saat tombol di-klik berkali-kali
+        let isMusicPlaying = false;
+
+        function openLetter(){
+            const audio = document.getElementById('bgm');
+            
+            // Logika paksa putar musik saat interaksi pertama klik tombol
+            if (audio && !isMusicPlaying) {
+                audio.play()
+                .then(() => {
+                    isMusicPlaying = true;
+                    console.log("Musik berhasil diputar!");
+                })
+                .catch(e => {
+                    console.log("Gagal putar otomatis, mencoba fallback...", e);
+                    // Fallback jika browser masih memblokir audio secara ketat
+                    document.body.addEventListener('click', () => {
+                        audio.play();
+                        isMusicPlaying = true;
+                    }, { once: true });
+                });
+            }
+
+            document.getElementById('env').classList.add('open');
+            const box = document.getElementById('letter');
+            box.style.display = 'block';
+            
+            if(box.innerHTML !== "") return;
+            
+            let i = 0;
+            function typeWriter(){
+                if(i < text.length){
+                    box.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 35);
+                }
+            }
+            typeWriter();
+            
+            setTimeout(() => {
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+
+        // Efek Hati Berjatuhan
+        setInterval(() => {
+            let h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.top = '-20px';
+            h.style.fontSize = (15 + Math.random() * 20) + 'px';
+            document.body.appendChild(h);
+            
+            let y = 0;
+            let id = setInterval(() => {
+                y += 3;
+                h.style.transform = `translateY(${y}px)`;
+                if(y > window.innerHeight){
+                    clearInterval(id);
+                    h.remove();
+                }
+            }, 20);
+        }, 400);
+
+        // Efek Partikel Berkilau (Sparkle)
+        setInterval(() => {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.innerHTML = '✨';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = Math.random() * 100 + 'vh';
+            p.style.fontSize = (10 + Math.random() * 15) + 'px';
+            document.body.appendChild(p);
+            
+            setTimeout(() => p.remove(), 2000);
+        }, 600);
+    </script>
+</body>
+</html>
